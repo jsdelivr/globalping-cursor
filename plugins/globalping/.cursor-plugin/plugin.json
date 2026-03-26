@@ -1,0 +1,13 @@
+{
+  "name": "globalping",
+  "displayName": "Globalping",
+  "version": "0.1.0",
+  "description": "Run network measurements from thousands of locations worldwide. Ping, traceroute, DNS, MTR, and HTTP tests powered by Globalping's global probe network — all through natural language in Cursor.",
+  "author": {
+    "name": "Globalping",
+    "email": "d@jsdelivr.com"
+  },
+  "license": "MIT",
+  "keywords": ["globalping", "network", "ping", "traceroute", "dns", "mtr", "http", "mcp", "diagnostics", "monitoring"],
+  "logo": "assets/logo.svg"
+}

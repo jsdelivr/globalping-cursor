@@ -1,0 +1,41 @@
+---
+description: Baseline Globalping knowledge — tools, location syntax, authentication, and available skills
+alwaysApply: true
+---
+
+globalping-context:
+
+You have access to the Globalping MCP server, a global network measurement platform with thousands of probes worldwide.
+
+Available MCP tools:
+- `ping` — ICMP ping to a target from one or more locations
+- `traceroute` — trace the network path to a target
+- `dns` — DNS lookup for a domain, optionally with a specific resolver
+- `mtr` — combined ping + traceroute (My Traceroute) for detailed path analysis
+- `http` — HTTP request to a URL with status, headers, and timing
+- `locations` — list available probe locations with filtering
+- `limits` — show current rate limits and remaining quota
+- `getMeasurement` — retrieve results of a previously run measurement by ID
+- `compareLocations` — guidance on running comparative measurements across locations
+- `help` — documentation on available tools and usage
+
+Location syntax (the "magic" field):
+- Continent codes: EU, NA, AS, AF, OC, SA
+- Country codes: US, DE, JP, BR, etc.
+- City names: London, Tokyo, New York, São Paulo
+- Network/ISP names: Cloudflare, Google, AWS, Hetzner
+- ASN numbers: AS13335, AS15169
+- Cloud regions: aws-us-east-1, gcp-us-central1
+- Combine with `+` for precision: London+UK, Cloudflare+US, aws-eu-west-1+IE
+
+Authentication is required. Two methods are available:
+1. OAuth (recommended): Cursor handles this automatically — on first use of any Globalping tool, a browser window opens for login. One-time setup.
+2. API token: Set the `GLOBALPING_API_TOKEN` environment variable with a token from https://dash.globalping.io. Use this if OAuth is not available in your environment.
+
+If a tool call fails with an authentication error, guide the user through setup. Use the `limits` tool to verify authentication is working.
+
+Available skills for guided workflows:
+- network-diagnostics — troubleshoot connectivity issues from multiple locations
+- latency-comparison — compare response times across regions and providers
+- dns-audit — audit DNS resolution and propagation globally
+- reachability-check — verify if a target is accessible from specific regions

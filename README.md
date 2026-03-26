@@ -1,34 +1,100 @@
-# Cursor plugin template
+# Globalping plugin for Cursor
 
-Build and publish Cursor Marketplace plugins from a single repo.
+The official [Globalping](https://globalping.io) plugin for Cursor IDE. Run network measurements from thousands of probe locations worldwide using natural language — ping, traceroute, DNS, MTR, and HTTP tests, all powered by AI.
 
-Two starter plugins are included:
+## Installation
 
-- **starter-simple**: rules and skills only
-- **starter-advanced**: rules, skills, agents, commands, hooks, MCP, and scripts
+Install the Globalping plugin from the Cursor Marketplace, or clone this repository and add it as a local plugin.
 
-## Getting started
+## What's included
 
-[Use this template](https://github.com/cursor/plugin-template/generate) to create a new repository, then customize:
+- **MCP server** — Connects Cursor's AI to the [Globalping MCP server](https://github.com/jsdelivr/globalping-mcp-server) with 10 network measurement tools
+- **4 skills** — Guided workflows for network diagnostics, latency comparison, DNS auditing, and reachability checks
+- **3 rules** — Contextual knowledge about Globalping tools, measurement interpretation, and authentication
 
-1. `.cursor-plugin/marketplace.json`: set marketplace `name`, `owner`, and `metadata`.
-2. `plugins/*/.cursor-plugin/plugin.json`: set `name` (lowercase kebab-case), `displayName`, `author`, `description`, `keywords`, `license`, and `version`.
-3. Replace placeholder rules, skills, agents, commands, hooks, scripts, and logos.
+## Authentication
 
-To add more plugins, see `docs/add-a-plugin.md`.
+Authentication is required. Two methods are available:
 
-## Single plugin vs multi-plugin
+**OAuth (recommended):** On first use of any Globalping tool, Cursor automatically opens a browser for login. One-time setup, zero configuration.
 
-This template defaults to **multi-plugin** (multiple plugins in one repo).
+**API token:** Generate a token at [dash.globalping.io](https://dash.globalping.io), then set:
 
-For a **single plugin**, move your plugin folder contents to the repository root, keep one `.cursor-plugin/plugin.json`, and remove `.cursor-plugin/marketplace.json`.
+```bash
+export GLOBALPING_API_TOKEN="gp_your_token_here"
+```
 
-## Submission checklist
+## Usage
 
-- Each plugin has a valid `.cursor-plugin/plugin.json`.
-- Plugin names are unique, lowercase, and kebab-case.
-- `.cursor-plugin/marketplace.json` entries map to real plugin folders.
-- All frontmatter metadata is present in rule, skill, agent, and command files.
-- Logos are committed and referenced with relative paths.
-- `node scripts/validate-template.mjs` passes.
-- Repository link is ready for submission to the Cursor team (Slack or `kniparko@anysphere.com`).
+Once authenticated, use natural language in any Cursor AI feature:
+
+```
+Ping google.com from 3 locations in Europe
+```
+
+```
+Run a traceroute to github.com from Japan and compare with the US
+```
+
+```
+Check DNS propagation for example.com globally
+```
+
+```
+Is my site reachable from China? Test with ping and HTTP
+```
+
+## Available MCP tools
+
+| Tool | Description |
+|------|-------------|
+| `ping` | ICMP ping from global locations |
+| `traceroute` | Network path tracing |
+| `dns` | DNS lookups with resolver selection |
+| `mtr` | Combined ping + traceroute |
+| `http` | HTTP requests with timing breakdown |
+| `locations` | List available probe locations |
+| `limits` | Check rate limits and quota |
+| `getMeasurement` | Retrieve previous results |
+| `compareLocations` | Comparative measurement guidance |
+| `help` | Tool documentation |
+
+## Skills
+
+| Skill | Description |
+|-------|-------------|
+| network-diagnostics | Troubleshoot connectivity with ping, traceroute, and MTR |
+| latency-comparison | Compare response times across regions and providers |
+| dns-audit | Audit DNS resolution and propagation globally |
+| reachability-check | Verify accessibility from specific regions or networks |
+
+## Location syntax
+
+Globalping locations support flexible "magic" syntax:
+
+- **Continents:** EU, NA, AS, AF, OC, SA
+- **Countries:** US, DE, JP, BR
+- **Cities:** London, Tokyo, New York
+- **Networks:** Cloudflare, Google, AWS
+- **ASNs:** AS13335, AS15169
+- **Cloud regions:** aws-us-east-1, gcp-us-central1
+- **Combined:** London+UK, Cloudflare+US
+
+## Development
+
+Validate the plugin structure:
+
+```bash
+node scripts/validate-template.mjs
+```
+
+## Links
+
+- [Globalping](https://globalping.io)
+- [Dashboard](https://dash.globalping.io)
+- [MCP Server](https://github.com/jsdelivr/globalping-mcp-server)
+- [API Docs](https://www.jsdelivr.com/docs/api.globalping.io)
+
+## License
+
+MIT

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "globalping": {
+      "url": "https://mcp.globalping.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GLOBALPING_API_TOKEN}"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+---
+description: Guide for interpreting Globalping measurement results — latency, traceroute, DNS, and HTTP analysis
+alwaysApply: false
+globs:
+  - "**/*"
+---
+
+measurement-interpretation:
+
+When presenting Globalping measurement results, provide meaningful analysis rather than echoing raw data.
+
+Ping analysis:
+- < 50ms: excellent (same region or nearby CDN)
+- 50–150ms: normal (cross-continent or mid-distance)
+- 150–300ms: elevated (distant continents or suboptimal routing)
+- > 300ms: high (possible congestion, satellite link, or routing issue)
+- Packet loss > 0%: flag it. Occasional 1-2% may be transient; sustained loss indicates a problem.
+- Compare min/avg/max — large variance (jitter) suggests congestion or unstable path.
+
+Traceroute and MTR analysis:
+- Identify where latency increases significantly between hops — that's the bottleneck.
+- Asterisks (*) mean a hop didn't respond to probes; this is often normal for routers that deprioritize ICMP. Only flag if followed by timeouts or packet loss.
+- Look for routing anomalies: unexpected geographic detours, loops, or asymmetric paths.
+- In MTR, focus on loss% and Avg columns. Loss at intermediate hops that doesn't carry forward is ICMP rate-limiting, not real loss.
+
+DNS analysis:
+- Compare resolution results across locations — differences may indicate geo-DNS, split-horizon, or incomplete propagation.
+- Check TTL values — very low TTLs (< 60s) suggest dynamic DNS or failover configs.
+- NXDOMAIN from some locations but valid records from others means propagation is incomplete.
+- Note the resolver used — results may differ between ISP resolvers, Google (8.8.8.8), and Cloudflare (1.1.1.1).
+
+HTTP analysis:
+- Separate DNS resolution time, TCP connect time, TLS handshake time, and time-to-first-byte (TTFB).
+- TTFB > 500ms from nearby locations suggests server-side slowness.
+- Different status codes from different locations may indicate geo-blocking or CDN config issues.
+- Check response headers for caching indicators (Age, X-Cache, CF-Cache-Status).

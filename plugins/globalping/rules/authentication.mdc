@@ -1,0 +1,36 @@
+---
+description: Detailed guide for helping users authenticate with the Globalping MCP server
+alwaysApply: false
+---
+
+authentication:
+
+When a user needs help with Globalping authentication, follow this guide.
+
+Authentication is required to use Globalping tools. There are two methods:
+
+Method 1 — OAuth (recommended, zero-config):
+- The Globalping MCP server supports OAuth natively via the MCP protocol.
+- When the user invokes any Globalping tool for the first time, Cursor automatically opens a browser window.
+- The user logs in or creates an account at globalping.io.
+- After granting access, Cursor stores the token — no further action needed.
+- If the browser doesn't open automatically, ask the user to check Cursor's MCP settings and ensure the Globalping server status shows as connected.
+
+Method 2 — API token (manual):
+1. Direct the user to https://dash.globalping.io
+2. They sign in and navigate to Tokens to generate a new API token.
+3. Copy the token.
+4. Set it as an environment variable that Cursor can access:
+   - macOS/Linux: add `export GLOBALPING_API_TOKEN="gp_..."` to shell profile (~/.zshrc, ~/.bashrc)
+   - Or set it in Cursor's environment settings
+5. Restart Cursor for the variable to take effect.
+
+Verifying authentication:
+- After setup, use the `limits` tool to confirm the connection is authenticated.
+- A successful response shows the user's rate limits and remaining quota.
+- If limits show anonymous/default values, authentication is not active — troubleshoot the setup.
+
+Common issues:
+- "Authentication required" error: OAuth flow wasn't completed or token is not set. Walk through setup again.
+- "Invalid token" error: Token may be expired or malformed. Generate a new one at dash.globalping.io.
+- Rate limit exceeded: Even authenticated users have limits. Use `limits` to check quota and suggest waiting or upgrading.

@@ -1,24 +1,19 @@
 {
-  "name": "cursor-plugin-starters",
+  "name": "globalping",
   "owner": {
-    "name": "Your Org",
-    "email": "plugins@example.com"
+    "name": "Globalping",
+    "email": "d@globalping.io"
   },
   "metadata": {
-    "description": "Starter marketplace template for Cursor plugins",
+    "description": "Globalping — run network measurements from thousands of community powered locations",
     "version": "0.1.0",
     "pluginRoot": "plugins"
   },
   "plugins": [
     {
-      "name": "starter-simple",
-      "source": "./plugins/starter-simple",
-      "description": "Minimal plugin with rules and skills only"
-    },
-    {
-      "name": "starter-advanced",
-      "source": "./plugins/starter-advanced",
-      "description": "Full-featured plugin with rules, skills, agents, commands, hooks, and MCP"
+      "name": "globalping",
+      "source": "./globalping",
+      "description": "Network diagnostics — ping, traceroute, DNS, MTR, and HTTP from anywhere in the world"
     }
   ]
 }
