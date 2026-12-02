@@ -37,6 +37,7 @@ Test whether a target is accessible from specific regions, countries, or network
    | ...      | ...  | ...         | ...       | ...   |
 
 5. **Diagnose the pattern:**
+   - Leave probes whose failure doesn't count against the target (see the measurement-interpretation rule) out of the pattern; list them with their status in the Notes column.
    - **Reachable everywhere:** No issues found.
    - **Unreachable from specific country:** Likely geo-blocking (firewall, government filtering, or CDN geo-restriction).
    - **Ping fails but HTTP works:** ICMP is blocked, but the service is functional. Common with cloud providers and firewalls.

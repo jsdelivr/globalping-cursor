@@ -41,7 +41,7 @@ Audit DNS resolution globally to verify propagation, check consistency across re
 5. **Report findings:**
    - Propagation status: fully propagated, partially propagated, or not yet visible.
    - If geo-DNS is detected (intentionally different records by region), confirm this is expected.
-   - Flag any SERVFAIL or unexpected errors.
+   - Flag SERVFAIL or other unexpected answers; report failed probes per the measurement-interpretation rule.
    - Estimate remaining propagation time based on TTL values.
 
 6. **Recommend actions:**
