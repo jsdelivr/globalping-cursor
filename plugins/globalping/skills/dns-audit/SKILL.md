@@ -39,7 +39,7 @@ Audit DNS resolution globally to verify propagation, check consistency across re
    - Use records and definitive negatives such as NXDOMAIN. Resolver failures leave gaps.
 
 5. **Report findings:**
-   - Report fully propagated, partially propagated, or not yet visible based on usable responses. List coverage gaps. With no usable responses, report inconclusive.
+   - Report fully propagated, partially propagated, or not yet visible only for locations and resolvers with usable responses. List the rest as unknown. With no usable responses, report inconclusive.
    - If geo-DNS is detected (intentionally different records by region), confirm this is expected.
    - Flag unexpected answers such as SERVFAIL. Use the shared probe failure guidance.
    - Estimate remaining propagation time based on TTL values.
