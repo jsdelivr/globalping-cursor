@@ -33,15 +33,15 @@ Audit DNS resolution globally to verify propagation, check consistency across re
    | ...      | ...      | ...    | ...   | ... |
 
 4. **Analyze consistency:**
-   - Are all locations returning the same records? If not, propagation may be incomplete or geo-DNS is in use.
+   - Compare usable answers for signs of incomplete propagation or geo-DNS.
    - Compare ISP resolver results vs public resolver results — differences suggest caching delays.
    - Check TTL values — if the previous TTL was high, old records may be cached for hours.
-   - Look for NXDOMAIN responses that indicate the record hasn't reached certain resolvers yet.
+   - Use records and definitive negatives such as NXDOMAIN. Resolver failures leave gaps.
 
 5. **Report findings:**
-   - Propagation status: fully propagated, partially propagated, or not yet visible.
+   - Report fully propagated, partially propagated, or not yet visible based on usable responses. List coverage gaps. With no usable responses, report inconclusive.
    - If geo-DNS is detected (intentionally different records by region), confirm this is expected.
-   - Flag SERVFAIL or other unexpected answers; report failed probes per the measurement-interpretation rule.
+   - Flag unexpected answers such as SERVFAIL. Use the shared probe failure guidance.
    - Estimate remaining propagation time based on TTL values.
 
 6. **Recommend actions:**

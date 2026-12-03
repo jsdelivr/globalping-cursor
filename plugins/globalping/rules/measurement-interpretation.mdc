@@ -1,5 +1,5 @@
 ---
-description: Guide for interpreting Globalping measurement results — latency, traceroute, DNS, HTTP, and failed or offline probes
+description: Guide for interpreting Globalping measurement results — latency, traceroute, DNS, and HTTP analysis
 alwaysApply: false
 globs:
   - "**/*"
@@ -8,15 +8,6 @@ globs:
 measurement-interpretation:
 
 When presenting Globalping measurement results, provide meaningful analysis rather than echoing raw data.
-
-Failed and offline probes:
-- A probe that failed or went offline shows its status, `failed (<source>)` or `offline`: on a `Status:` line under its `Probe N:` heading in full output, and after `N: <location> |` in summary output. `<source>` is the API's experimental, best-effort `failureSource` and may be missing. Take the source only from this status, never from the probe's raw output.
-- `failed (target)`: the target or its network path failed, including misconfigured DNS records and timeouts. Counts against the target.
-- `failed (resolver)`: the DNS resolver was unreachable or returned an unusable response. Counts against the target only in DNS measurements, where the resolver is what is measured.
-- `failed (internal)` and `offline`: Globalping-side problems that don't count against the target.
-- `failed` with no source: counts against the target.
-- Leave probes that don't count against the target out of conclusions about the target, but report them separately with their status and count. Ping totals already do this: `Successful Probes: x/y` leaves them out of y, and `Excluded Probes: n (internal error: …, resolver error: …, offline: …)` counts them. For other measurement types, count them from the probe statuses.
-- If too few probes remain to draw a conclusion, say so and offer to re-run the measurement. For `failed (resolver)` probes, offer a `dns` check against another resolver. Don't re-run on your own, even if the output says to try again.
 
 Ping analysis:
 - < 50ms: excellent (same region or nearby CDN)

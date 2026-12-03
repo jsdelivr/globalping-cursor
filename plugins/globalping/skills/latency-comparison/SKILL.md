@@ -32,7 +32,7 @@ Compare response times to a target from multiple geographic regions or network p
    | ...      | ... | ... | ... | ...  |
 
 4. **Analyze the results:**
-   - Leave failed and offline probes out of the ranking; report them per the measurement-interpretation rule.
+   - Rank successful probes with usable timings. Report failures and offline probes separately.
    - Highlight the best and worst performing locations.
    - Flag any locations with packet loss.
    - Note significant latency differences that suggest routing issues vs geographic distance.

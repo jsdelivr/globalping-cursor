@@ -26,7 +26,7 @@ General-purpose network troubleshooting using Globalping. Use this skill when a 
    - Present results in a table: location, min/avg/max latency, packet loss.
 
 3. **Run traceroute** from locations showing issues (high latency, packet loss, or unreachable). This reveals where in the path problems occur.
-   - Treat a location as unreachable only if its failure counts against the target per the measurement-interpretation rule.
+   - Use probe failures only if they count against the target.
    - Use the `traceroute` tool from the problem locations.
    - Identify the hop where latency spikes or loss begins.
 
