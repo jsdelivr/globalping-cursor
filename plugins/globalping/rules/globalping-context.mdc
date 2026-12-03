@@ -34,6 +34,15 @@ Authentication is required. Two methods are available:
 
 If a tool call fails with an authentication error, guide the user through setup. Use the `limits` tool to verify authentication is working.
 
+## Probe failures
+
+- Use only the probe status to classify failures (`Status:` in full output, after `|` in summaries). The API source is best-effort.
+- Count `failed (target)` and plain `failed` against the target. For plain `failed`, report the source as unknown.
+- Count `failed (resolver)` only for resolver availability. It leaves DNS propagation unknown.
+- Exclude `failed (internal)` and `offline` from target conclusions.
+- Report exclusions by status and count. Ping already lists `Excluded Probes` and omits them from the success denominator.
+- Report inconclusive results and offer a retry. For resolver failures, offer a different resolver. Ask before rerunning.
+
 Available skills for guided workflows:
 - network-diagnostics — troubleshoot connectivity issues from multiple locations
 - latency-comparison — compare response times across regions and providers
